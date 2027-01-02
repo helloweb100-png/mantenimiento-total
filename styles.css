@@ -290,6 +290,27 @@ h3{font-family:var(--f-h);letter-spacing:-.02em;line-height:1.15;font-size:clamp
 .sc-shade{position:absolute;inset:0;background:#02101f;opacity:0;pointer-events:none;border-radius:inherit}
 
 /* ==========================================================================
+   S3b KITS SOLARES
+   ========================================================================== */
+.kits{position:relative;overflow:hidden;padding:calc(var(--sec)*.6) 0 var(--sec);background:#fff}
+.kits::before{content:"";position:absolute;right:-150px;top:-150px;width:440px;aspect-ratio:1;background:repeating-conic-gradient(from 0deg,rgba(253,185,19,.24) 0 4deg,transparent 4deg 14deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 66%);mask-image:radial-gradient(circle,#000 0,transparent 66%);animation:spin 80s linear infinite;pointer-events:none}
+.kits .wrap{position:relative;z-index:1}
+.kits .eyebrow{color:var(--cu)}
+.kits-grid{display:grid;gap:12px;margin-top:2.2rem}
+.kit{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.4rem;border-radius:26px;background:#FFF4D6;border:1px solid rgba(180,83,9,.2);transition:box-shadow .4s,border-color .3s}
+.kit:hover{border-color:var(--cu);box-shadow:0 24px 40px -22px rgba(180,83,9,.55)}
+.kit .kn{color:var(--cu);font-size:.75rem}
+.kit h3{color:var(--navy)}
+.kit p{color:var(--tx2);font-size:.95rem;max-width:40ch}
+.kit .go{display:inline-flex;align-items:center;gap:.5em;min-height:44px;margin-top:auto;font:700 .92rem var(--f-h);color:var(--cu)}
+.kit .go .ico{transition:transform .35s var(--ease)}
+.kit:hover .go .ico{transform:translateX(4px)}
+.kits-sheet{display:block;width:100%;margin-top:clamp(1.6rem,4vw,2.6rem);padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--sh);cursor:zoom-in}
+.kits-sheet img{width:100%;height:auto;aspect-ratio:1600/640;object-fit:cover}
+.kits-zoom{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.75rem 1rem;background:var(--deep);color:#fff;font:700 .85rem/1.2 var(--f-b)}
+.kits-cta{display:flex;justify-content:center;margin-top:clamp(1.6rem,4vw,2.4rem)}
+
+/* ==========================================================================
    S4 PROCESO
    ========================================================================== */
 .proceso{background:linear-gradient(180deg,#061A33,#0A2A52)}
@@ -557,6 +578,7 @@ dialog#visor[open] img{animation:zoomIn .5s var(--ease)}
   .scroll-hint{display:block}
   .bento{grid-template-columns:repeat(2,1fr)}
   .t-a{grid-column:1/-1}
+  .kits-grid{grid-template-columns:repeat(3,1fr);gap:16px}
 }
 
 /* ==========================================================================
@@ -578,6 +600,8 @@ dialog#visor[open] img{animation:zoomIn .5s var(--ease)}
   .sc-bombeo .sc-stage{height:100%}
   .sc-copy{min-height:0}
   .specs{margin:1rem 0 1.3rem}
+  .sc-filtracion .specs{margin:.8rem 0 1rem}
+  .sc-filtracion .specs li{padding:.3rem 0}
 
   /* proceso fijado con scroll horizontal */
   .proceso:not(.pinned) .proc-pin{padding:var(--sec) 0}
@@ -663,8 +687,26 @@ dialog#visor[open] img{animation:zoomIn .5s var(--ease)}
   .foot-top{gap:2.5rem}
 }
 
+@media (min-width:1024px) and (max-width:1199px){
+  .nav-main a{padding:.5rem .6rem}
+  .nav-main a::after{left:.6rem;right:.6rem}
+}
+
 @media (min-width:1280px){
   .proj-list{height:660px}
+}
+
+/* ==========================================================================
+   Celular: textos pequeños legibles sin zoom (mínimo 12 px)
+   ========================================================================== */
+@media (max-width:768px){
+  .marcas-label{font-size:.8rem;letter-spacing:.1em;line-height:1.5}
+  .specs .k{font-size:.75rem;letter-spacing:.06em}
+  .slide figcaption small{font-size:.78rem}
+  .eyebrow,.pk,.cat-meta .ix,.tk,.ccard small,.foot-col h3,.fld label,.fld legend,.node-lbl{font-size:.75rem}
+}
+@media (max-width:400px){
+  .specs li{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:.6rem}
 }
 
 /* ==========================================================================
