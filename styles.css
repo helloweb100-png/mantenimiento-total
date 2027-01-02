@@ -233,6 +233,9 @@ h3{font-family:var(--f-h);letter-spacing:-.02em;line-height:1.15;font-size:clamp
 .mf-deco{position:absolute;z-index:1;pointer-events:none}
 .mf-drop{left:2%;top:12%;width:clamp(48px,9vw,130px);color:var(--aqua);opacity:.4}
 .mf-sun{right:3%;bottom:10%;width:clamp(54px,10vw,150px);opacity:.75;animation:spin 40s linear infinite}
+/* Mascota de la marca (manifiesto y contacto) */
+.mascota{display:block;width:100%;height:auto;animation:floatY 6s ease-in-out infinite;filter:drop-shadow(0 16px 22px rgba(8,52,100,.22))}
+.mf-mascota{width:clamp(170px,42vw,250px);margin:clamp(1.4rem,4vw,2.4rem) auto 0}
 
 /* ==========================================================================
    S3 SOLUCIONES
@@ -508,6 +511,8 @@ html:not(.js) details[open] .ans{grid-template-rows:1fr}
 .form-err{color:#ffb4a8;font-weight:700;font-size:.9rem}
 .form-note{font-size:.8rem;color:var(--txd2);text-align:center}
 .co-cards{display:grid;gap:12px;align-content:start}
+.co-mascota{display:flex;justify-content:center;padding-top:.8rem}
+.co-mascota .mascota{width:clamp(160px,44vw,220px);filter:drop-shadow(0 18px 26px rgba(0,0,0,.4))}
 .ccard{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.2rem;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:transform .4s var(--ease),background .3s,border-color .3s}
 a.ccard:hover{transform:translateX(6px);background:rgba(255,255,255,.13);border-color:var(--aqua-l)}
 .cc-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(92,200,236,.16);color:var(--aqua-l);flex:none}
